@@ -1,0 +1,13 @@
+<div id="note-list" class="center-card">
+<h3>Notes for {{ customer.name }}</h3>
+<button class="btn-primary"
+        hx-get="{% url 'note_create' customer.id %}"
+        hx-target="#note-list"
+        hx-swap="beforeend">➕ Add Note</button>
+
+{% for note in notes %}
+    {% include "notes/partials/note_item.html" %}
+{% empty %}
+<p>No notes yet.</p>
+{% endfor %}
+</div>
